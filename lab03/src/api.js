@@ -49,4 +49,12 @@ export const WEATHER_URL =
 
 export async function getWeather() {
   // TODO Task 8
+   const data = await getJSON(WEATHER_URL);
+  const {
+    time,
+    temperature_2m: temperature,
+    relative_humidity_2m: humidity,
+  } = data.current;
+
+  return { temperature, humidity, time };
 }
